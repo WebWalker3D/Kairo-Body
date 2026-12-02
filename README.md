@@ -5,7 +5,7 @@ Kairo's iPad body endpoint: a dependency-free iPadOS 17 SwiftUI + Metal app
 `icu.kairo.body`. This public repository is the source of record for the
 installed body app; the server lives in the private novexai repository.
 
-Kairo Body 3.5.1 (v3.5.1, build 65) replaces the 1.0.x MVP line in place: same
+Kairo Body 3.5.2 (v3.5.2, build 66) replaces the 1.0.x MVP line in place: same
 bundle id, same Keychain service/accounts (`icu.kairo.body` bearer-token /
 agent-token, `icu.kairo.body.owner` paired-owner-proof), same UserDefaults
 identity (`echoSessionID` and friends), endpoint id `ipad-pro-2017`. A
@@ -76,7 +76,7 @@ Dot's endpoint id (`echomuse-rs03qr`) is a fixed deployment constant in
 
 GitHub Actions (`build-ipa.yml`) runs the unit suite on an iPad simulator,
 captures visual smoke screenshots, builds the unsigned device app, asserts
-bundle id, version 3.5.1/build 65, permission strings and that no personal
+bundle id, version 3.5.2/build 66, permission strings and that no personal
 provisioning was baked, then uploads `KairoBody.ipa`.
 
 On a Mac directly:
@@ -289,3 +289,9 @@ boundaries quickly; release qualification still requires the full existing
 unit/UI workflow and device packaging. See [the audit](docs/callback-safety-audit-2026-10-31.md)
 for evidence and limits. Install over the existing app with the same SideStore
 signing identity; physical long-duration acceptance remains separate from CI.
+
+## 3.5.2 — Motion privacy description
+
+The app declares its use of Core Motion in the packaged Info.plist. This
+prevents the iPadOS privacy abort during sensor startup observed on iPadOS
+17.7.11. CI checks the motion description in the unsigned device IPA.

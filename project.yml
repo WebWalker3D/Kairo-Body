@@ -19,8 +19,8 @@ targets:
       path: KairoBody/Info.plist
       properties:
         CFBundleDisplayName: Kairo Body
-        CFBundleShortVersionString: "3.5.1"
-        CFBundleVersion: "65"
+        CFBundleShortVersionString: "3.5.2"
+        CFBundleVersion: "66"
         # Public builds carry no personal provisioning. These keys stay empty
         # in the repository; credentials come from on-device setup and the
         # Echo endpoint id falls back to the constant in AppConfig.
@@ -30,6 +30,7 @@ targets:
         KairoEchoEndpointID: ""
         UILaunchScreen: {}
         NSLocationWhenInUseUsageDescription: Kairo uses location only when you enable location sensing, so the body can report bounded movement and position observations.
+        NSMotionUsageDescription: Kairo Body uses the iPad's motion, orientation, and barometric pressure to wake the display when the iPad moves and report sensor readings to Kairo.
         NSCameraUsageDescription: Kairo uses one-shot front-camera photos for shared vision and checks front-camera motion locally to dim and wake the display. Motion video is never sent.
         NSMicrophoneUsageDescription: Kairo listens for the name Kairo while voice wake is enabled, then sends recognized request text to Kairo.
         NSSpeechRecognitionUsageDescription: Kairo recognizes the name Kairo and your spoken request so Kairo can reply in text and voice.
@@ -46,8 +47,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: icu.kairo.body
         PRODUCT_NAME: KairoBody
         PRODUCT_MODULE_NAME: KairoBody
-        MARKETING_VERSION: 3.5.1
-        CURRENT_PROJECT_VERSION: 65
+        MARKETING_VERSION: 3.5.2
+        CURRENT_PROJECT_VERSION: 66
         GENERATE_INFOPLIST_FILE: NO
         TARGETED_DEVICE_FAMILY: "2"
         SUPPORTS_MACCATALYST: NO

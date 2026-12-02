@@ -136,14 +136,16 @@ jobs:
           with ZipFile('KairoBody.ipa') as archive:
               info = plistlib.loads(archive.read('Payload/KairoBody.app/Info.plist'))
           assert info['CFBundleIdentifier'] == 'icu.kairo.body'
-          assert info['CFBundleVersion'] == '65'
-          assert info['CFBundleShortVersionString'] == '3.5.1'
+          assert info['CFBundleVersion'] == '66'
+          assert info['CFBundleShortVersionString'] == '3.5.2'
           assert info['CFBundleIcons']['CFBundlePrimaryIcon']['CFBundleIconFiles']
           assert 'Payload/KairoBody.app/Assets.car' in archive.namelist()
           assert info['NSCameraUsageDescription']
           assert info['NSMicrophoneUsageDescription']
           assert info['NSSpeechRecognitionUsageDescription']
           assert info['NSLocationWhenInUseUsageDescription']
+          motion_description = info.get('NSMotionUsageDescription')
+          assert isinstance(motion_description, str) and motion_description.strip(), 'Missing motion privacy usage description'
           assert info['NSLocalNetworkUsageDescription']
           assert info['UIDeviceFamily'] == [2]
           # Public artifacts must carry no personal provisioning.
